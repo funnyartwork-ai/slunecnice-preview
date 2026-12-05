@@ -8,7 +8,7 @@
 <meta name="description" content="Středisko volného času Slunečnice Přeštice: kroužky, tábory a akce pro děti i dospělé.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courgette&family=Noto+Sans+Display:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courgette&family=Noto+Sans+Display:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: 1440 px Figma frame, 1240 px content column, side gutter scales 16 → 100 px.
    Hero (text + photo slider) → meadow with 4 rotating sunflowers → yellow band with "Důležité teď" and 6 kroužky cards. */
@@ -185,7 +185,10 @@ a{color:inherit}
 /* Akce: black block between yellow and light (Desktop 4-2) */
 .dark{background:var(--ink);color:var(--white)}
 .dark .chip{background:transparent;color:var(--white);border-color:var(--white)}
-.dark .chip[aria-pressed="true"]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.dark .chip[data-kind="pub"]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.dark .chip[data-kind="sch"]{background:var(--cal-sch);color:var(--ink);border-color:var(--cal-sch)}
+.dark .chip[data-kind="all"]{background:var(--ink);color:var(--white);border-color:var(--white)}
+.dark .chip[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--white)}
 .dark .btn--ghost{color:var(--white);border-color:var(--white)}
 .dark .btn--ghost::before{background:var(--white)}
 .dark .btn--ghost:hover{color:var(--ink)}
@@ -238,7 +241,8 @@ button.cal__day:hover{transform:scale(1.08)}
 .event__date{font:500 30px/0.95 var(--f-sans);letter-spacing:-.03em;text-align:center}
 .event__date small{display:block;font:400 13px/1.4 var(--f-sans);letter-spacing:0;margin-top:4px}
 .event h3{margin:0;font:500 20px/1.2 var(--f-sans);letter-spacing:-.02em}
-.event p{margin:4px 0 0;font:400 15px/1.35 var(--f-sans)}
+.event h3 .light{font-weight:300}
+.event p{margin:10px 0 0;font:400 15px/1.35 var(--f-sans)}
 .event .tag{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:70px;font:500 13px/1.5 var(--f-sans);background:var(--cal-pub)}
 .event .tag.sch{background:var(--cal-sch)}
 .event .state{font:500 14px/1 var(--f-sans);white-space:nowrap}
@@ -264,13 +268,13 @@ button.cal__day:hover{transform:scale(1.08)}
 .schools li{font:500 15px/1 var(--f-sans);padding:10px 14px;border-radius:70px;background:var(--cal-sch)}
 .schools .btn{margin-top:28px}
 /* picture on the left, straight */
-.schools__img{aspect-ratio:5/4;border-radius:12px;background:#000}
+.schools__img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:12px;background:#000}
 
 /* ---------- Yellow bottom: Tábory, Ze života, footer ---------- */
 .sunny{background:var(--sun);padding-bottom:0;overflow-x:clip}
 .big-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:16px}
 .big-head .eyebrow{padding-bottom:1.6em}
-.big-title{grid-column:2;margin:0;font:400 clamp(60px, 6.86vw, 132px)/0.874 var(--f-script);letter-spacing:-.03em;padding-bottom:.12em;text-align:center;position:relative}
+.big-title{grid-column:2;justify-self:center;margin:0;font:400 clamp(60px, 6.86vw, 132px)/0.874 var(--f-script);letter-spacing:-.03em;padding-bottom:.12em;text-align:center;position:relative}
 .big-head__side{justify-self:end}
 .camp{position:relative;max-width:1032px;margin:clamp(32px, 3.3vw, 64px) auto 0}
 .camp__photo{display:block;width:100%;height:auto;aspect-ratio:1032/870;object-fit:cover;border-radius:24px;box-shadow:var(--shadow)}
@@ -323,7 +327,6 @@ button.cal__day:hover{transform:scale(1.08)}
   .big-head{grid-template-columns:minmax(0,1fr)}
   .big-title{grid-column:1}
   .big-head .eyebrow{padding:0;text-align:center}
-  .zivot .big-title::after{right:-.05em;top:-.55em;width:.36em}
 }
 
 /* ---------- Responsive ---------- */
@@ -856,7 +859,7 @@ button.cal__day:hover{transform:scale(1.08)}
       <h2 class="pill-title pill-title--grey" id="skoly-title">Pro školy <span class="pill-title__arrow" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 2v9.5M3 7.5l4 4 4-4" fill="none" stroke="#FDF370" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h2>
     </div>
     <div class="schools">
-      <div class="schools__img" role="img" aria-label="Místo pro fotku z&nbsp;výukového programu"></div>
+      <img class="schools__img" src="assets/slide-robotika.jpg" alt="Děti v kroužku robotiky u počítačů">
       <div>
         <h3>Výukové programy pro mateřské a&nbsp;základní školy</h3>
         <p>Laboratoř, dílna a&nbsp;zvířátka ve&nbsp;Slunečnici&nbsp;II. Programy probíhají dopoledne, termín si domluvíte s&nbsp;námi.</p>
@@ -1033,7 +1036,7 @@ button.cal__day:hover{transform:scale(1.08)}
   }
   function renderList(){
     const ev=EV.filter(e=>(kind==='all'||e.k===kind)&&(!day||e.d===day));
-    list.innerHTML=ev.length?ev.map(e=>'<li class="event"><span class="event__date">'+e.d+'.<small>prosince</small></span><div><h3>'+e.t+'</h3><p><span class="tag'+(e.k==='sch'?' sch':'')+'">'+(e.k==='sch'?'Pro školy':'Pro veřejnost')+'</span>'+e.m+'</p></div>'+(e.s==='Obsazeno'?'<span class="state">Obsazeno</span>':'<a class="btn btn--ghost btn--sm" href="#">'+e.s+'</a>')+'</li>').join(''):'<li class="events__empty">V tento den nic není. Zkuste jiný den.</li>';
+    list.innerHTML=ev.length?ev.map(e=>'<li class="event"><span class="event__date">'+e.d+'.<small>prosince</small></span><div><h3>'+e.t.replace(/^([^:]+:)/,'<span class="light">$1</span>')+'</h3><p><span class="tag'+(e.k==='sch'?' sch':'')+'">'+(e.k==='sch'?'Pro školy':'Pro veřejnost')+'</span>'+e.m+'</p></div>'+(e.s==='Obsazeno'?'<span class="state">Obsazeno</span>':'<a class="btn btn--ghost btn--sm" href="#">'+e.s+'</a>')+'</li>').join(''):'<li class="events__empty">V tento den nic není. Zkuste jiný den.</li>';
   }
   document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('[data-kind]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
