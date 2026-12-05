@@ -133,8 +133,12 @@ a{color:inherit}
 .ctrl--prev:hover{transform:translateX(-3px)}
 .ctrl--next:hover{transform:translateX(3px)}
 .slider__pause{grid-column:1 / -1;justify-self:center;display:flex;align-items:center;gap:6px;margin:clamp(14px, 1.8vw, 36px) 0 0;position:relative;z-index:3}
-.ctrl--pause{width:40px;height:40px;border:1.5px solid var(--ink)}
-.ctrl--pause:hover{background:var(--ink);color:var(--white)}
+.ctrl--pause{width:40px;height:40px;border:1.5px solid currentColor}
+/* quieter controls: grey #858585 keeps 3.3:1 on paper (WCAG 1.4.11), full black on hover/focus */
+.slider .ctrl,.slider__count{color:#858585;transition:color .25s var(--ease), background-color .25s var(--ease), transform .25s var(--ease)}
+.slider .ctrl:hover,.slider .ctrl:focus-visible{color:var(--ink)}
+.slider:hover .slider__count,.slider:focus-within .slider__count{color:var(--ink)}
+.slider .ctrl--pause:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
 .ctrl--pause svg{width:12px;height:12px}
 .ctrl--pause .i-play{display:none}
 .is-paused .ctrl--pause .i-play{display:block}
