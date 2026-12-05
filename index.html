@@ -133,7 +133,8 @@ a{color:inherit}
 .ctrl--prev:hover{transform:translateX(-3px)}
 .ctrl--next:hover{transform:translateX(3px)}
 .slider__pause{grid-column:1 / -1;justify-self:center;display:flex;align-items:center;gap:6px;margin:clamp(14px, 1.8vw, 36px) 0 0;position:relative;z-index:3}
-.ctrl--pause{width:36px;height:36px}
+.ctrl--pause{width:40px;height:40px;border:1.5px solid var(--ink)}
+.ctrl--pause:hover{background:var(--ink);color:var(--white)}
 .ctrl--pause svg{width:12px;height:12px}
 .ctrl--pause .i-play{display:none}
 .is-paused .ctrl--pause .i-play{display:block}
@@ -142,7 +143,7 @@ a{color:inherit}
 
 /* Laptop and up: counter + pause sit at the card's lower right corner, level with the hero buttons; flowers move up under the card */
 @media (min-width:961px){
-  .slider__pause{position:absolute;right:44px;top:var(--pause-top, auto);bottom:auto;margin:0}
+  .slider__pause{position:absolute;right:0;top:var(--pause-top, auto);bottom:auto;margin:0}
   .meadow{margin-top:clamp(-110px, -5vw, -40px)}
 }
 /* ---------- Meadow with sunflowers ---------- */
