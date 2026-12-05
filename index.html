@@ -100,8 +100,14 @@ a{color:inherit}
 
 /* Slider: tilted ticket card, courses slide inside it */
 .slider{min-width:0;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin-top:-6px}
-.ticket-tilt{min-width:0;width:min(100%, calc(226px + 27.35vw));justify-self:center;transform:rotate(6.67deg);filter:drop-shadow(0 6px 34px rgba(0,0,0,.16));padding:2%}
-.ticket{--pad:5.42cqw;--pad-x:6.35cqw;--r:2.06cqw;position:relative;container-type:inline-size;background:var(--white);border-radius:26px;overflow:hidden}
+.ticket-tilt{min-width:0;container-type:inline-size;width:min(100%, calc(226px + 27.35vw));justify-self:center;transform:rotate(6.67deg);filter:drop-shadow(0 6px 34px rgba(0,0,0,.16));padding:2%}
+.ticket{--pad:5.42cqw;--pad-x:6.35cqw;--r:2.06cqw;position:relative;container-type:inline-size;background:var(--white);border-radius:26px;overflow:hidden;
+  /* real perforation: two half-circle notches cut out of the card edges (the shadow follows them) */
+  --py:calc(var(--pad) * 1.06 + (100cqw - 2 * var(--pad)) * 363 / 553 + 8.15cqw);
+  -webkit-mask:radial-gradient(circle at 0 var(--py), #0000 var(--r), #000 calc(var(--r) + .5px)), radial-gradient(circle at 100% var(--py), #0000 var(--r), #000 calc(var(--r) + .5px));
+  -webkit-mask-composite:source-in;
+  mask:radial-gradient(circle at 0 var(--py), #0000 var(--r), #000 calc(var(--r) + .5px)), radial-gradient(circle at 100% var(--py), #0000 var(--r), #000 calc(var(--r) + .5px));
+  mask-composite:intersect}
 @supports not (width:1cqw){.ticket{--pad:33px;--pad-x:39px;--r:12px;border-radius:26px}}
 .ticket__track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .ticket__track::-webkit-scrollbar{display:none}
@@ -121,9 +127,6 @@ a{color:inherit}
 .slide__facts dd{margin:.25em 0 0;font-weight:700}
 .ticket__perf{position:absolute;left:0;right:0;top:calc(var(--pad) * 1.06 + (100cqw - 2 * var(--pad)) * 363 / 553 + 8.15cqw);height:0;pointer-events:none}
 .ticket__perf::before{content:"";position:absolute;left:calc(var(--r) + 2.4cqw);right:calc(var(--r) + 2.4cqw);top:0;border-top:1px dashed var(--ink)}
-.ticket__perf::after{content:"";position:absolute;left:calc(-1 * var(--r));right:calc(-1 * var(--r));top:calc(-1 * var(--r));height:calc(2 * var(--r));
-  background:radial-gradient(circle at var(--r) 50%, var(--paper) calc(var(--r) - .5px), transparent var(--r)) left/calc(2 * var(--r)) 100% no-repeat,
-             radial-gradient(circle at var(--r) 50%, var(--paper) calc(var(--r) - .5px), transparent var(--r)) right/calc(2 * var(--r)) 100% no-repeat}
 .ctrl{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;border-radius:50%;cursor:pointer;color:var(--ink);transition:background-color .25s var(--ease), transform .25s var(--ease)}
 .ctrl svg{width:12px;height:22px}
 .ctrl:hover{background:var(--white)}
@@ -137,6 +140,11 @@ a{color:inherit}
 .is-paused .ctrl--pause .i-pause{display:none}
 .slider__count{font:500 12px/1 var(--f-mono);min-width:3.5ch;text-align:center}
 
+/* Laptop and up: counter + pause sit at the card's lower right corner, level with the hero buttons; flowers move up under the card */
+@media (min-width:961px){
+  .slider__pause{position:absolute;right:44px;top:var(--pause-top, auto);bottom:auto;margin:0}
+  .meadow{margin-top:clamp(-110px, -5vw, -40px)}
+}
 /* ---------- Meadow with sunflowers ---------- */
 .meadow{position:relative;z-index:1;margin-top:clamp(-40px, -1.6vw, -12px);container-type:inline-size;overflow:clip}
 /* Positions are the Figma 1440 coordinates. Up to 1440 everything scales with the width (u = 100cqw/1440);
@@ -993,6 +1001,12 @@ button.cal__day:hover{transform:scale(1.08)}
   });
   window.addEventListener('resize', () => track.scrollTo({ left: slides[i].offsetLeft }));
   reduce.addEventListener?.('change', () => setPaused(userPaused));
+  // place counter + pause level with the hero buttons (desktop)
+  const cta=document.querySelector('.hero__cta'), pz=document.querySelector('.slider__pause'), wide=matchMedia('(min-width:961px)');
+  function placePause(){ if(!wide.matches){slider.style.removeProperty('--pause-top');return;}
+    const c=cta.getBoundingClientRect(), s=slider.getBoundingClientRect();
+    slider.style.setProperty('--pause-top',(c.top+c.height/2-s.top-pz.offsetHeight/2)+'px'); }
+  placePause(); window.addEventListener('resize',placePause); document.fonts&&document.fonts.ready.then(placePause);
   mark();
   setPaused(false);
 
