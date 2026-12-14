@@ -1479,7 +1479,6 @@ function finish(){doc.classList.add('ready');}
 function canIntro(){
   if(reduce) return false;
   if(/[?&]intro/.test(location.search)) return true;
-  try{ if(localStorage.getItem('slunecnice-uvod')) return false; localStorage.setItem('slunecnice-uvod','1'); }catch(e){}
   return true;
 }
 function playIntro(){
